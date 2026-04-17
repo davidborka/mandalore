@@ -1,0 +1,102 @@
+name: Bug report
+description: Something in Mandalore is broken or misbehaving
+title: "[bug] <short summary>"
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing a bug. Please fill in as much detail as you can — a minimal reproduction is worth more than a long narrative.
+
+        ⚠️ **Security issues:** do NOT file them here. See [SECURITY.md](../blob/main/SECURITY.md).
+
+  - type: input
+    id: version
+    attributes:
+      label: Mandalore version / commit SHA
+      description: Output of `git rev-parse HEAD` or the release tag you installed.
+      placeholder: "e.g. v0.3.1 or abc1234"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      multiple: false
+      options:
+        - Web UI (app/)
+        - Orchestrator / worker (worker/)
+        - Shared types / schema (shared/)
+        - Skills (.factory/skills/)
+        - Docker / LiteLLM / Redis
+        - Claude Code CLI integration
+        - Ollama / local model routing
+        - Quality gates
+        - Wiki system
+        - Documentation
+        - Other / not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+      placeholder: "The Ralph loop should escalate to Sonnet after 6 iterations..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What actually happened?
+      placeholder: "It kept retrying qwen3-coder-next indefinitely..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Minimal commands / clicks that reproduce the problem.
+      placeholder: |
+        1. Create a new project with `...`
+        2. Add a backlog item with spec `...`
+        3. Run
+      render: markdown
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs / auditLog entries
+      description: Paste log lines or the relevant `auditLog` row. Redact secrets.
+      render: shell
+
+  - type: input
+    id: os
+    attributes:
+      label: OS and Node version
+      placeholder: "Windows 11 + WSL2 Ubuntu 24.04, Node 20.12, pnpm 9.1"
+    validations:
+      required: true
+
+  - type: input
+    id: model
+    attributes:
+      label: Active model at time of bug
+      placeholder: "qwen3-coder-next (local) / claude-sonnet-4-6 (escalation)"
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched existing issues and this isn't a duplicate.
+          required: true
+        - label: I'm running a supported Mandalore version (latest `main`-tracking release or close to it).
+          required: true
+        - label: I verified this is NOT a security issue (if it is, I'll file it via SECURITY.md instead).
+          required: true

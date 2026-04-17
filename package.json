@@ -1,0 +1,33 @@
+{
+  "name": "mandalore",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local AI coding factory: multi-project autonomous development with strict quality gates, CI/CD, security-first, LLM wiki",
+  "license": "Apache-2.0",
+  "author": "David Borka <david0borka@gmail.com>",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "setup": "pwsh scripts/setup.ps1",
+    "db:push": "pnpm -F @mandalore/worker run drizzle:push",
+    "db:studio": "pnpm -F @mandalore/worker run drizzle:studio",
+    "docker:up": "docker compose -f docker/docker-compose.yml up -d",
+    "docker:down": "docker compose -f docker/docker-compose.yml down",
+    "docker:logs": "docker compose -f docker/docker-compose.yml logs -f",
+    "pull-models": "pwsh scripts/pull-models.ps1",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,yaml,yml}\" --ignore-path .gitignore"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "prettier": "^3.3.3",
+    "typescript": "^5.7.0"
+  },
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=20.10.0",
+    "pnpm": ">=9.0.0"
+  }
+}

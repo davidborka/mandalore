@@ -1,0 +1,66 @@
+# Mandalore secrets & local config
+.env.mandalore.local
+.env.local
+.env*.local
+secrets/vault.enc
+secrets/vault.key
+secrets/*.key
+secrets/rotation.log
+
+# Storage (SQLite WAL + sidecar)
+storage/mandalore.sqlite
+storage/mandalore.sqlite-journal
+storage/mandalore.sqlite-wal
+storage/mandalore.sqlite-shm
+storage/logs/
+storage/artifacts/
+
+# Projects (managed repos — saját git history-val rendelkeznek)
+projects/*/
+!projects/.gitkeep
+
+# Worktrees
+**/.worktrees/
+
+# Node
+node_modules/
+.pnpm-store/
+.turbo/
+dist/
+build/
+.next/
+out/
+
+# Testing
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# IDE
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Docker
+docker/volumes/
+
+# Wiki: raw sources include nagy PDF-eket, képeket — de azokat NEM gitignore-oljuk
+# mert a wiki git repó értéke épp a source + distilled pár együttmozgása
+
+# Ollama (ha lokálisan ideteszed a modelleket)
+models/

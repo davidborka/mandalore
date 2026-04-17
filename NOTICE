@@ -1,0 +1,58 @@
+Mandalore
+Copyright 2026 The Mandalore Authors.
+
+This product includes software developed by The Mandalore Authors
+(https://github.com/<org>/mandalore).
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+A copy of the License is available in the LICENSE file at the root
+of this repository or at http://www.apache.org/licenses/LICENSE-2.0.
+
+
+==============================================================================
+Name disclaimer
+==============================================================================
+
+"Mandalore" is used in this project as a backronym:
+
+    Multi-project Autonomous Native Developer with
+    Adaptive LLM Orchestration, Review & Evaluation
+
+It refers exclusively to the project name as defined by that backronym
+and carries connotations of discipline and craftsmanship in code.
+
+This project is NOT affiliated with, endorsed by, sponsored by, or
+connected to The Walt Disney Company, Lucasfilm Ltd., Lucasfilm LLC,
+or any of their subsidiaries or affiliates. The project does not
+reference, incorporate, or distribute any "Star Wars," "The Mandalorian,"
+or related intellectual property, characters, imagery, trade dress,
+trademarks, or copyrighted content.
+
+All trademarks and registered trademarks referenced in this notice,
+including "Star Wars," "The Mandalorian," "Disney," and "Lucasfilm,"
+are the property of their respective owners and are mentioned here
+solely for the purpose of disclaiming any association with them.
+
+
+==============================================================================
+Third-party dependencies
+==============================================================================
+
+This project depends on third-party open-source packages declared in
+package.json files across the monorepo. Each dependency retains its own
+license. No third-party code is redistributed as part of this repository;
+dependencies are resolved at install time via pnpm.
+
+Notable integration points (each used under its own terms; see their
+respective repositories and websites for full license text):
+
+- Anthropic Claude Code CLI (Anthropic PBC)
+- Ollama (Ollama Inc.)
+- Next.js, Vercel
+- Fastify, Drizzle ORM, Zod, React, Tailwind CSS, shadcn/ui
+- LiteLLM (BerriAI), Inngest, BullMQ, better-sqlite3
+- Socket.IO, pino, Playwright
+
+Use of these components does not imply their endorsement of Mandalore
+or any affiliation with the project maintainers.

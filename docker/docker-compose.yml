@@ -1,0 +1,44 @@
+name: mandalore
+
+services:
+  litellm:
+    image: ghcr.io/berriai/litellm:main-stable
+    container_name: mandalore-litellm
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4000:4000"
+    volumes:
+      - ./litellm-config.yaml:/app/config.yaml:ro
+      - litellm-db:/app/data
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-sk-mandalore-local-only}
+      DATABASE_URL: "sqlite:////app/data/litellm.db"
+      # Az ANTHROPIC_API_KEY-t szándékosan NEM tesszük ide.
+      # A Mandalore Claude-hívásai Claude Code CLI-n át mennek (Max sub).
+      # A LiteLLM csak Ollama + opcionális non-Claude API-k routingjára.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:4000/health/readiness"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: mandalore-redis
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis-data:/data
+    command: ["redis-server", "--appendonly", "yes"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  litellm-db:
+  redis-data:

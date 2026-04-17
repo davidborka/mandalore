@@ -1,0 +1,76 @@
+# LiteLLM router config for Mandalore
+# Transport: local Ollama (via host.docker.internal), optional OpenAI Codex
+# Claude hívások NEM itt mennek — Claude Code CLI subprocess, Max subscription
+
+model_list:
+  # ─── Lokális Ollama modellek ───────────────────────────────────
+  - model_name: qwen3-coder-next
+    litellm_params:
+      model: openai/qwen3-coder
+      api_base: http://host.docker.internal:11434/v1
+      api_key: ollama-local
+      timeout: 600
+    model_info:
+      family: qwen3
+      local: true
+      description: "Default local executor, agentic coding"
+
+  - model_name: qwen-coder-32b
+    litellm_params:
+      model: openai/qwen2.5-coder:32b
+      api_base: http://host.docker.internal:11434/v1
+      api_key: ollama-local
+      timeout: 600
+    model_info:
+      family: qwen2.5
+      local: true
+      description: "Frontend-heavy tasks (Tailwind/shadcn mastery)"
+
+  - model_name: deepseek-r1-14b
+    litellm_params:
+      model: openai/deepseek-r1:14b
+      api_base: http://host.docker.internal:11434/v1
+      api_key: ollama-local
+      timeout: 900
+    model_info:
+      family: deepseek-r1
+      local: true
+      description: "Reasoning-heavy debug tasks (slow, verbose)"
+
+  - model_name: codestral
+    litellm_params:
+      model: openai/codestral:25.12
+      api_base: http://host.docker.internal:11434/v1
+      api_key: ollama-local
+      timeout: 120
+    model_info:
+      family: codestral
+      local: true
+      description: "FIM autocomplete"
+
+  # ─── OpenAI Codex (optional, GPT-5.3 Codex) ─────────────────────
+  # Kikommentelve MVP-ben. Ha használni akarod, add meg az OPENAI_API_KEY-t
+  # a .env.mandalore.local-ba és uncomment.
+  # - model_name: gpt-5-codex
+  #   litellm_params:
+  #     model: openai/gpt-5.3-codex
+  #     api_key: os.environ/OPENAI_API_KEY
+
+router_settings:
+  routing_strategy: latency-based-routing
+  num_retries: 2
+  timeout: 600
+  fallbacks:
+    - qwen3-coder-next: ["qwen-coder-32b"]
+
+litellm_settings:
+  success_callback: []
+  failure_callback: []
+  set_verbose: false
+  drop_params: true
+
+general_settings:
+  telemetry: false
+  disable_spend_logs: false
+  # NOTE: Mandalore saját cost-tracking-et vezet a storage/mandalore.sqlite-ben,
+  # a LiteLLM spend logs csak diagnosztikára.

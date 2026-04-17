@@ -1,0 +1,68 @@
+name: Feature request
+description: Suggest an improvement or new capability for Mandalore
+title: "[feat] <short summary>"
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a feature. Mandalore is opinionated — not every good idea is a good fit. This template helps us evaluate the proposal against the project's invariants (see README and the ADRs).
+
+        If your proposal touches a core invariant (subscription-only LLMs, no silent quality downgrades, no auto-merged Kaizen), open a **Discussion** first — we'll need an ADR-level conversation, not just a feature request.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe the concrete situation where today's Mandalore falls short. Focus on the user's pain, not the proposed solution.
+      placeholder: "I run 4 repos on one machine and the ≤3 worker cap means one repo is always stalled..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What would you change? Keep it as small as possible.
+      placeholder: "Make MAX_PARALLEL_WORKERS configurable per-project, capped at global total 3..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+      description: What other ways to solve this problem did you evaluate, and why did you reject them?
+
+  - type: dropdown
+    id: invariant_check
+    attributes:
+      label: Does this change any of Mandalore's invariants?
+      description: See README "Core principles" and the ADRs under wiki/global/decisions/.
+      options:
+        - "No — this is a purely additive change."
+        - "Maybe — I'm not sure."
+        - "Yes — it touches ADR-001 / ADR-003 / ADR-004 or a similar invariant."
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Draft acceptance criteria
+      description: What tests or observable behaviors would prove this works?
+      placeholder: |
+        - Given 3 projects configured with per-project worker caps summing to 3, then parallel execution uses all 3 slots
+        - Given a config that sums to >3, the worker rejects startup with a clear error
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I read the README and ARCHITECTURE.md sections relevant to this area.
+          required: true
+        - label: I searched existing issues and discussions for similar proposals.
+          required: true
+        - label: This proposal does not reintroduce pay-per-token Claude API keys.
+          required: true

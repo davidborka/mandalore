@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/<org>/mandalore/blob/main/SECURITY.md
+    about: "Please DO NOT file security issues publicly. Read SECURITY.md for the disclosure process."
+  - name: Questions and discussion
+    url: https://github.com/<org>/mandalore/discussions
+    about: Open-ended questions, design feedback, architecture discussion.
