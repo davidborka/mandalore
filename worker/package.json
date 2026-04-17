@@ -29,7 +29,7 @@
     "@fastify/rate-limit": "^10.2.1",
     "@fastify/websocket": "^11.0.1",
     "gray-matter": "^4.0.3",
-    "inngest": "^3.27.0",
+    "inngest": "^4.2.4",
     "ioredis": "^5.4.1",
     "keytar": "^7.9.0",
     "nanoid": "^5.0.8",
